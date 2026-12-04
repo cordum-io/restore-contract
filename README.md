@@ -1,6 +1,12 @@
 # Restore Contract
 
-We’re building **Berlingot**, an experimental operating system for agent workloads. We wrote the **Restore Contract** to answer a question we face in Berlingot: when a worker restarts from a checkpoint, what can it safely do next?
+![Berlingot. Keep the work. Try another path.](images/berlingot-share.png)
+
+We’re building **Berlingot**, an experimental operating system for agents and the people who run them. We want you to be able to give a job a workspace, decide what it may touch and spend, and let it try several ways of solving a problem. If one attempt fails, the job should keep the work worth saving. When you come back, you should be able to see what each attempt did and choose which result to publish.
+
+That’s the goal behind our Rust microkernel and the job services we’re building on top of it. We’ve qualified boot and kernel isolation on a single virtual CPU in QEMU. Our next milestone is a native job that can resume from a saved point in its work. [Read about Berlingot and what runs today](docs/berlingot.md).
+
+## Why we wrote the Restore Contract
 
 A worker sends a report to a publishing service. The service accepts it, but the reply gets lost. When the worker restarts, “publish report” is still on its to-do list. Before it tries again, it needs to know whether the report went live, whether it still has permission to publish, and how much of the job’s budget remains. We’re sharing the draft so other runtimes and services can use the same rules.
 
@@ -8,7 +14,7 @@ A worker sends a report to a publishing service. The service accepts it, but the
 
 **[Read the v0.1 discussion draft](docs/contract-v0.1.md)** for the five proposed requirements and the evidence a runtime or service adapter would report for each. Cross-runtime measurements are pending.
 
-Implementers can use the [report template](docs/implementation-report.md) to share observations for a particular runtime, service and recovery mode.
+If you maintain a runtime, we’d like to hear what yours does. Use our [report template](docs/implementation-report.md) to describe one service and one recovery mode.
 
 ## A question for implementers
 

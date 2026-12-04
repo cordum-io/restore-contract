@@ -2,7 +2,7 @@
 
 ![A branching path above a continuous strip of ledger entries.](../images/restore-contract-cover.png)
 
-Use this template to report how one configuration handles one recovery mode. A useful report lets another maintainer identify the exact configuration, inspect an observation and challenge the conclusion. The blank rows below carry no implementation claims. [Contract v0.1](contract-v0.1.md)
+We’d like to learn how your runtime handles recovery. Pick one configuration and one recovery mode. Give us enough detail to understand what you observed and where a second maintainer could check it. We’ve left every outcome unmeasured so you can fill in your own results. [Contract v0.1](contract-v0.1.md)
 
 ## Configuration
 
