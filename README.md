@@ -8,6 +8,8 @@ We’re building **Berlingot**, an experimental operating system for agents and 
 
 That’s the goal behind our Rust microkernel and the job services we’re building on top of it. We’ve qualified boot and kernel isolation on a single virtual CPU in QEMU. Our next milestone is a native job that can resume from a saved point in its work. [Read about Berlingot and what runs today](docs/berlingot.md).
 
+[Preview the Restore Contract on GitHub (three-page PDF)](docs/berlingot-0.1.0-draft.4.pdf).
+
 ## Why we wrote the Restore Contract
 
 A worker sends a report to a publishing service. The service accepts it, but the reply gets lost. When the worker restarts, “publish report” is still on its to-do list. Before it tries again, it needs to know whether the report went live, whether it still has permission to publish, and how much of the job’s budget remains. We’re sharing the draft so other runtimes and services can use the same rules.

@@ -6,9 +6,9 @@ authors:
     given-names: "Yaron"
     orcid: "https://orcid.org/0009-0002-0538-443X"
   - name: "Berlingot project"
-version: "0.1.0-draft.3"
-doi: "10.5281/zenodo.24846870"
-date-released: 2026-12-04
+version: "0.1.0-draft.4"
+doi: "10.5281/zenodo.24847423"
+date-released: 2026-12-05
 license: Apache-2.0
-url: "https://github.com/cordum-io/restore-contract/releases/tag/v0.1.0-draft.3"
+url: "https://github.com/cordum-io/restore-contract/releases/tag/v0.1.0-draft.4"
 repository-code: "https://github.com/cordum-io/restore-contract"
