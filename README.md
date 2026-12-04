@@ -8,6 +8,8 @@ Suppose a publishing service accepted a report just before its reply was lost. T
 
 **[Read the v0.1 discussion draft](docs/contract-v0.1.md)** for the five proposed requirements and the evidence a runtime or service adapter would report for each. Cross-runtime measurements are pending.
 
+Implementers can use the [report template](docs/implementation-report.md) to share observations for a particular runtime, service and recovery mode.
+
 ## A question for implementers
 
 When a downstream service records acceptance but the final outcome is unknown, what evidence would let your runtime resume dependent work? We welcome concrete examples that identify the service boundary, the information available there and what the worker may safely do next. [Join the discussion in Issues](https://github.com/cordum-io/restore-contract/issues)
