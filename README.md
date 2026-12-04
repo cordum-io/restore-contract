@@ -1,5 +1,7 @@
 # Restore Contract
 
+[![Latest Restore Contract documentation on Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.24846869.svg)](https://doi.org/10.5281/zenodo.24846869)
+
 ![Berlingot. Keep the work. Try another path.](images/berlingot-share.png)
 
 We’re building **Berlingot**, an experimental operating system for agents and the people who run them. We want you to be able to give a job a workspace, decide what it may touch and spend, and let it try several ways of solving a problem. If one attempt fails, the job should keep the work worth saving. When you come back, you should be able to see what each attempt did and choose which result to publish.

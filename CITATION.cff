@@ -2,8 +2,12 @@ cff-version: 1.2.0
 message: "Please cite the version of the Berlingot documentation you used."
 title: "Berlingot and the Restore Contract"
 authors:
+  - family-names: "Torgeman"
+    given-names: "Yaron"
+    orcid: "https://orcid.org/0009-0002-0538-443X"
   - name: "Berlingot project"
 version: "0.1.0-draft.3"
+doi: "10.5281/zenodo.24846870"
 date-released: 2026-12-04
 license: Apache-2.0
 url: "https://github.com/cordum-io/restore-contract/releases/tag/v0.1.0-draft.3"
