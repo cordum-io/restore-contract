@@ -1,4 +1,6 @@
-# OSIOS Restore Contract
+# Restore Contract
+
+**Berlingot** is an experimental operating system for agent workloads. Its developers are proposing the **Restore Contract** so sandbox runtimes and the services they call can agree on what survives a restart. Implementers can review and use this draft independently of Berlingot.
 
 A worker can return to a checkpoint after another service has already acted. What should the recovered worker be allowed to do next?
 
@@ -12,6 +14,6 @@ Implementers can use the [report template](docs/implementation-report.md) to sha
 
 ## A question for implementers
 
-When a downstream service records acceptance but the final outcome is unknown, what evidence would let your runtime resume dependent work? We welcome concrete examples that identify the service boundary, the information available there and what the worker may safely do next. [Join the discussion in Issues](https://github.com/cordum-io/restore-contract/issues)
+When a downstream service records acceptance but the final outcome is unknown, what evidence would let your runtime resume dependent work? We welcome concrete examples that identify the service boundary, the information available there and what the worker may safely do next. [Join the maintainer discussion](https://github.com/cordum-io/restore-contract/discussions/3)
 
 Published under [Apache-2.0](LICENSE).
