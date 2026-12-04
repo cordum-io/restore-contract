@@ -1,6 +1,8 @@
-# OSIOS Restore Contract
+# Restore Contract
 
 Discussion draft v0.1 · 4 December 2026
+
+The Berlingot operating system project proposes this contract for use across runtimes and independently operated services.
 
 When a runtime restores or branches an agent, its workspace can return to an earlier point while the services it used continue to move forward. This draft specifies what a participating resource owner and runtime must agree on before a recovered worker may act. It is intended for implementers of sandboxes, job runtimes and service adapters.
 
