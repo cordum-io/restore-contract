@@ -1,10 +1,8 @@
 # Restore Contract
 
-**Berlingot** is an experimental operating system for agent workloads. Its developers are proposing the **Restore Contract** so sandbox runtimes and the services they call can agree on what survives a restart. Implementers can review and use this draft independently of Berlingot.
+We’re building **Berlingot**, an experimental operating system for agent workloads. We wrote the **Restore Contract** to answer a question we face in Berlingot: when a worker restarts from a checkpoint, what can it safely do next?
 
-A worker can return to a checkpoint after another service has already acted. What should the recovered worker be allowed to do next?
-
-Suppose a publishing service accepted a report just before its reply was lost. The worker restarts with the report still on its to-do list. Its next decision depends on facts held outside the checkpoint: whether the report was published, which permissions the job still has, and how much of its budget remains.
+A worker sends a report to a publishing service. The service accepts it, but the reply gets lost. When the worker restarts, “publish report” is still on its to-do list. Before it tries again, it needs to know whether the report went live, whether it still has permission to publish, and how much of the job’s budget remains. We’re sharing the draft so other runtimes and services can use the same rules.
 
 ![A worker checkpoint restores to a fresh attempt of the same job. The resource owner retains current grants, shared budget and operation outcomes outside the checkpoint.](images/restore-boundary.png)
 
