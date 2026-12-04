@@ -4,7 +4,7 @@ Discussion draft v0.1 · 4 December 2026
 
 We wrote this contract while designing recovery for **Berlingot**, our experimental operating system for agent workloads. Other runtimes and independently operated services can use it too.
 
-When a runtime restores or branches an agent, its workspace can return to an earlier point while the services it used continue to move forward. This draft specifies what a participating resource owner and runtime must agree on before a recovered worker may act. It is intended for implementers of sandboxes, job runtimes and service adapters.
+We want a job to keep useful preparation while its workers explore different approaches. That gives us a boundary to design around. When a runtime restores a worker, its workspace may go back to an earlier point while the services it used have moved on. Here we describe what the runtime and a participating resource owner must agree on before the worker may act again. [How this fits into Berlingot](berlingot.md)
 
 ## Actors and scope
 
@@ -30,6 +30,6 @@ A service confirms that a request was accepted but cannot say whether it committ
 
 ## Related work and current status
 
-ACRFence names Authority Resurrection and Action Replay and proposes a mitigation. The fak project published an application-specific check for repeated effects after restore. An individual Internet-Draft describes recovery of authority, resource-owner outcomes and budgets in cross-domain migration. Feedback is invited on whether a common conformance profile could test these guarantees across independently operated runtimes and services. [ACRFence](https://arxiv.org/abs/2603.20625) · [fak project note](https://github.com/anthony-chaudhary/fak/blob/6f99ca8c9fb5cf7bb529d08eb550ad6ac62e20c9/docs/notes/ACRFENCE-SOUND-RESTORE-2026-06-25.md) · [Task migration and recovery draft](https://datatracker.ietf.org/doc/draft-das-agent-task-migration-recovery/00/)
+ACRFence names Authority Resurrection and Action Replay and proposes a mitigation. The fak project published an application-specific check for repeated effects after restore. An individual Internet-Draft describes recovery of authority, resource-owner outcomes and budgets in cross-domain migration. We welcome examples of how you would check these guarantees across the runtimes and services you operate. [ACRFence](https://arxiv.org/abs/2603.20625) · [fak project note](https://github.com/anthony-chaudhary/fak/blob/6f99ca8c9fb5cf7bb529d08eb550ad6ac62e20c9/docs/notes/ACRFENCE-SOUND-RESTORE-2026-06-25.md) · [Task migration and recovery draft](https://datatracker.ietf.org/doc/draft-das-agent-task-migration-recovery/00/)
 
-This revision specifies proposed behavior. Cross-runtime conformance results and an independent implementation report are pending.
+We’re publishing these requirements for review. We have yet to publish cross-runtime conformance results or an independent implementation report.
