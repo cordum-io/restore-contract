@@ -18,6 +18,6 @@ If you maintain a runtime, we’d like to hear what yours does. Use our [report 
 
 ## A question for implementers
 
-When a downstream service records acceptance but the final outcome is unknown, what evidence would let your runtime resume dependent work? We welcome concrete examples that identify the service boundary, the information available there and what the worker may safely do next. [Join the maintainer discussion](https://github.com/cordum-io/restore-contract/discussions/3)
+When a job restarts in your system, who can tell it whether a request actually took effect? We’d like to hear about one service, the record it keeps, and what the worker can do if that record is inconclusive. [Join the GitHub Discussion](https://github.com/cordum-io/restore-contract/discussions/3)
 
 Published under [Apache-2.0](LICENSE).
