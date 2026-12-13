@@ -1,27 +1,30 @@
-# Why we’re building Berlingot
+# Berlingot OS
 
-![Three striped berlingot sweets following a branching path.](../images/berlingot-launch.png)
+[Project](https://berlingot.io/) · [Architecture](https://berlingot.io/architecture/) · [Measurements](measurements.md) · [Image status](https://berlingot.io/releases/#system-image)
 
-An agent might spend most of a job getting ready: reading a collection of documents, building an index, opening tools and getting a workspace into shape. Then it reaches the interesting question. Should it try one approach or another? We’re building Berlingot so it can keep that preparation, try both approaches and bring the results back to the person who asked.
+Berlingot is an experimental server operating system with a capability-based Rust kernel. Its unit of work is a job. The worker that happens to be running can disappear while the job still has an identity, an input, a budget and an outstanding request.
 
-## One job from start to finish
+## How a replacement finds a publication
 
-Imagine asking an agent to check a collection of reports. You give it read access to the collection, a private place to write and a budget. We want it to build the index once and start two attempts from that point. One could look for inconsistencies by date, the other by author. Each would keep its own edits. Both would draw on the budget you gave the job. You could inspect the two results, choose one and publish it once.
+In [the recorded archive run](https://berlingot.io/recovery/), the worker faulted after a checkpoint. A fresh worker finished extracting the archive. The controller then sent a publish request under operation 4. The resource service committed it at event 9. The reply buffer was too small and the controller faulted before it got the outcome.
 
-We want the agent API, a command-line shell and eventually a graphical interface to show you that same job. If you revoke permission to publish while a worker is running, the service doing the publishing must honor your decision. If you close the shell, the job should keep going. Those are the behaviors we’re designing for.
+The job service gave the replacement controller the original operation range. The [run record](https://berlingot.io/recovery/run-record.json) shows its start at 1 and the publication offset at 3. The replacement could therefore ask about operation 4 after event 12. Retrying that request recovered its receipt. The output matched the expected 13-entry manifest and the job settled at event 15.
 
-## What runs today
+The kernel isolates processes and mediates access to their endpoints. The job service tracks attempts and grants. The resource service owns the publication and receipt. That division leaves the evidence outside a failed worker's address space. A Linux application can use an external owner too, as the [process restart experiment](measurements.md) illustrates. An arbitrary remote service would have to participate for this guarantee to extend to its effects.
 
-We wrote a capability-based microkernel in Rust. A capability is a handle that lets a holder perform specific operations on a resource. We’ve qualified boot and kernel isolation on a pinned single-CPU QEMU configuration. In one test a worker faults and a peer keeps running. In another, a sender queues a message, then loses its permission before delivery. The receiver sees an empty queue. When delivery happens first, the receiver keeps the bytes it already received.
+## What has run
 
-Why experiment with a kernel? A VM snapshot can bring back an index and the process that built it. It can’t tell that process whether a separate publishing service has already accepted its report. We want to test a design in which the kernel limits which service a worker can reach and the service checks the job’s current permissions and budget when it acts. A Linux runtime can implement the same contract with services outside its snapshot boundary.
+| Workload | Observation | Boundary |
+| --- | --- | --- |
+| [Native recovery](measurements.md) | Four boots in the repeated series, 128 measured controller restarts, one publication per trial | Empty-file control within a running guest. The archive replay above is a separate experiment. |
+| [SQLite on WebAssembly](https://berlingot.io/sqlite/) | Ten report files and captured stdout matched all 194,121 reference bytes. A one-bit change to the expected manifest blocked publication. | In-memory database. After a trap a fresh attempt rebuilt the database. |
+| [Operator session](https://berlingot.io/operator/) | A detached job continued and the operator could inspect the outcome. | Recorded serial session in QEMU. |
+| [Archive jobs](https://berlingot.io/performance/) | The December 13 run completed a single archive in 1.950 ms versus 3.710 ms for a Linux process sandbox at the median. | One virtual CPU. In the four-vCPU batch test Linux delivered about 722 jobs/s and Berlingot about 323. |
 
-In our design, a worker is a process and its workspace holds the files it can read or change. When it asks a service to publish a file, the service records the outcome under an operation ID. A fresh worker can use that ID to ask what happened. If the outcome is still unknown, work that depends on publication waits.
+## What the code targets next
 
-We’re building those job services first. Our next milestone is to interrupt a native archive job and resume it from saved application progress during the same boot. We want to see it honor a permission revoked in the meantime and account for work already done. After that, we can ask two workers to branch from the same running tool without giving either one a fresh budget.
+The December 13 source review (`cf1a67fa817535557ec9e98da867b4e2df355045`) found an initial x86-64 Linux execution path and an observer. The first target is an unchanged static Debian BusyBox. The test asks `busybox echo berlingot` to print a line and `busybox false` to exit with status 1. A native controller must publish captured output for a receipt. A Linux `write` by itself provides no such record. The reviewed tree contains synthetic observer tests and no recorded guest result for this target.
 
-## Where we’re taking it
+Branching is experimental. The two-way budget race in the report used a Linux application checkpoint. The native tests do not establish recovery through a machine reset, loss of the resource owner's state or an uncooperative external API. There is no public boot image in this repository. The [local example](../lost_reply.py) and [record checker](../verify.py) run without access to the private OS source.
 
-Our first planned branching experiment uses a tool with a real cost to preparation, such as SQLite building an in-memory index. We want to measure time to useful work and memory use across branches, and compare those results with a tuned Linux setup running the same workload. Later milestones include durable workspaces, controlled network access, local CPU inference and access to hosted models. Training workloads, a graphical operator interface and GPU support are also part of the longer-term design.
-
-We published the [Restore Contract](contract-v0.1.md) so other implementers can challenge these rules before we build warm branching around them. When a job restarts in your system, who can tell it whether a request actually took effect? [Join the GitHub Discussion](https://github.com/cordum-io/restore-contract/discussions/3).
+The [Restore Contract](contract-v0.1.md) can be implemented by other runtimes. It specifies the outcomes an observer needs to see and leaves the kernel, storage engine and checkpoint format to the implementer.

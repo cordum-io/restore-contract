@@ -1,27 +1,57 @@
 # Restore Contract
 
-[![Latest Restore Contract documentation on Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.24846869.svg)](https://doi.org/10.5281/zenodo.24846869)
+A publisher commits a report. The caller dies before it sees the reply. Its replacement reads **publish report** from a checkpoint. Should it send the request again?
 
-![Berlingot. Keep the work. Try another path.](images/berlingot-share.png)
+The [Restore Contract](docs/contract-v0.1.md) proposes five rules for this situation. A worker can return to an earlier point in its work. The service that owns the report still has to remember what happened, apply today's permissions and account for what the job already spent.
 
-We’re building **Berlingot**, an experimental operating system for agents and the people who run them. We want you to be able to give a job a workspace, decide what it may touch and spend, and let it try several ways of solving a problem. If one attempt fails, the job should keep the work worth saving. When you come back, you should be able to see what each attempt did and choose which result to publish.
+**[Read the draft](docs/contract-v0.1.md)** · [Three-page PDF](docs/berlingot-0.1.0-draft.4.pdf) · [Measurement report](docs/measurements.md) · [Berlingot OS](docs/berlingot.md)
 
-That’s the goal behind our Rust microkernel and the job services we’re building on top of it. We’ve qualified boot and kernel isolation on a single virtual CPU in QEMU. Our next milestone is a native job that can resume from a saved point in its work. [Read about Berlingot and what runs today](docs/berlingot.md).
+## Run the failure locally
 
-[Preview the Restore Contract on GitHub (three-page PDF)](docs/berlingot-0.1.0-draft.4.pdf).
+From a checkout or an [extracted ZIP](https://github.com/cordum-io/restore-contract/archive/refs/heads/main.zip), use Python 3.10+ with its standard SQLite module. No external packages or network access are needed.
 
-## Why we wrote the Restore Contract
+```sh
+python lost_reply.py
+```
 
-A worker sends a report to a publishing service. The service accepts it, but the reply gets lost. When the worker restarts, “publish report” is still on its to-do list. Before it tries again, it needs to know whether the report went live, whether it still has permission to publish, and how much of the job’s budget remains. We’re sharing the draft so other runtimes and services can use the same rules.
+```text
+Blind retry: 2 published, 8 spent, receipt-1 -> receipt-2
+With operation lookup: 1 published, 4 spent, receipt-1 -> receipt-1
+Changed payload: conflict. After revocation: refused.
+```
 
-![A worker checkpoint restores to a fresh attempt of the same job. The resource owner retains current grants, shared budget and operation outcomes outside the checkpoint.](images/restore-boundary.png)
+[The example](lost_reply.py) starts a worker, commits its request in a parent-owned SQLite database and closes the reply pipe. A new process submits the same intent. Both runs start with eight units so a depleted balance cannot hide a duplicate. Try changing the payload or the grant. The parent stays alive and keeps the database in memory.
 
-**[Read the v0.1 discussion draft](docs/contract-v0.1.md)** for the five proposed requirements and the evidence a runtime or service adapter would report for each. Cross-runtime measurements are pending.
+## Check the measurements
 
-If you maintain a runtime, we’d like to hear what yours does. Use our [report template](docs/implementation-report.md) to describe one service and one recovery mode.
+[Berlingot](https://berlingot.io/) is the experimental server OS that prompted this draft. We also ran the recovery cases on Linux. The following observations come from **project-run experiments**. The small example above illustrates the failure independently of those measurements.
 
-## A question for implementers
+| Lost-reply experiment | Measured trials | Recorded outcome |
+| --- | ---: | --- |
+| [Linux process restart](evidence/linux.jsonl) | 100 | One report per trial. Spending stayed at four units. |
+| [Linux guest restored in a fresh Firecracker VMM](evidence/firecracker.jsonl) | 100 | The same report and charge survived the restore. |
+| [Berlingot controller restart](evidence/native-repeat.jsonl) | 128 | One published name per trial. Lookup and retry returned identical receipts. |
+| [Earlier native run](evidence/native-first.jsonl) | 128 | Same outcome under different host load. Kept separate from the repeat. |
 
-When a job restarts in your system, who can tell it whether a request actually took effect? We’d like to hear about one service, the record it keeps, and what the worker can do if that record is inconclusive. [Join the GitHub Discussion](https://github.com/cordum-io/restore-contract/discussions/3)
+The native test published an empty file. Linux workers processed an archive. The clocks also stopped at different events. [Read the methods, negative cases and limits](docs/measurements.md) before comparing results.
 
-Published under [Apache-2.0](LICENSE).
+```sh
+python verify.py
+python -B -m unittest
+```
+
+The [checker](verify.py) reads all 1,312 recorded rows including warm-ups and pilots, verifies the [digests](evidence/SHA256SUMS) and recomputes the timing tables. The [tests](test_verify.py) introduce errors to check that the reader detects them. These are offline checks. The [public OS image](https://berlingot.io/releases/#system-image) is still pending.
+
+## Implement the five requirements
+
+![The job service connects successive attempts. The resource owner keeps current permissions, the shared budget and operation outcomes outside the worker checkpoint.](images/restore-boundary.png)
+
+1. **Attempt identity.** Link each new attempt to the original job and its history.
+2. **Current authority.** Check the grant again, including access to an old receipt.
+3. **Shared budget.** Count spending and outstanding reservations across attempts.
+4. **Operation identity.** Recognize a retry and detect a changed request under the same key.
+5. **Effects and uncertainty.** Recover the outcome or hold work that depends on it.
+
+Use the [implementation report template](docs/implementation-report.md) for one runtime, one service and one recovery mode. [Discuss an unresolved case](https://github.com/cordum-io/restore-contract/discussions/3) or [submit a report](https://github.com/cordum-io/restore-contract/issues).
+
+Draft 4 remains the [archived specification](https://doi.org/10.5281/zenodo.24847423). Cite the commit for later examples and measurements. [Apache-2.0](LICENSE).
