@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Please cite this dataset when using the lost-reply measurements."
+title: "Berlingot Restore Contract — Lost-reply recovery measurements on Linux, Firecracker and Berlingot"
+authors:
+  - family-names: "Torgeman"
+    given-names: "Yaron"
+    orcid: "https://orcid.org/0009-0002-0538-443X"
+  - name: "Berlingot project"
+version: "2026.12.14"
+date-released: 2026-12-14
+doi: "10.5281/zenodo.25184599"
+license: Apache-2.0
+url: "https://github.com/cordum-io/restore-contract/releases/tag/evidence-2026-12-14"
