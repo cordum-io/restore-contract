@@ -4,11 +4,11 @@ A publisher commits a report. The caller dies before it sees the reply. Its repl
 
 The [Restore Contract](docs/contract-v0.1.md) proposes five rules for this situation. A worker can return to an earlier point in its work. The service that owns the report still has to remember what happened, apply today's permissions and account for what the job already spent.
 
-**[Read the draft](docs/contract-v0.1.md)** · [Three-page PDF](docs/berlingot-0.1.0-draft.4.pdf) · [Measurement report](docs/measurements.md) · [Berlingot OS](docs/berlingot.md)
+**[Read the draft](docs/contract-v0.1.md)** · [Specification PDF](docs/berlingot-0.1.0-draft.4.pdf) · [Results in two pages (PDF)](docs/berlingot-lost-reply-2026-12-14.pdf) · [Full measurement report](docs/measurements.md) · [Berlingot OS](docs/berlingot.md)
 
 ## Run the failure locally
 
-From a checkout or an [extracted ZIP](https://github.com/cordum-io/restore-contract/archive/refs/heads/main.zip), use Python 3.10+ with its standard SQLite module. No external packages or network access are needed.
+From a checkout or the [14 December evidence archive](https://github.com/cordum-io/restore-contract/releases/tag/evidence-2026-12-14), use Python 3.10+ with its standard SQLite module. Extract the ZIP and run the following commands from its top-level folder. No external packages or network access are needed.
 
 ```sh
 python lost_reply.py
@@ -33,7 +33,7 @@ Changed payload: conflict. After revocation: refused.
 | [Berlingot controller restart](evidence/native-repeat.jsonl) | 128 | One published name per trial. Lookup and retry returned identical receipts. |
 | [Earlier native run](evidence/native-first.jsonl) | 128 | Same outcome under different host load. Kept separate from the repeat. |
 
-The native test published an empty file. Linux workers processed an archive. The clocks also stopped at different events. [Read the methods, negative cases and limits](docs/measurements.md) before comparing results.
+The native test published an empty file. Linux workers processed an archive. The clocks also stopped at different events. [Read the methods and limits](docs/measurements.md) or [compare the recovery checks in AgentSessions, OpenSandbox and our experiments](docs/measurements.md#where-can-a-retry-repeat-work).
 
 ```sh
 python verify.py
@@ -54,4 +54,4 @@ The [checker](verify.py) reads all 1,312 recorded rows including warm-ups and pi
 
 Use the [implementation report template](docs/implementation-report.md) for one runtime, one service and one recovery mode. [Discuss an unresolved case](https://github.com/cordum-io/restore-contract/discussions/3) or [submit a report](https://github.com/cordum-io/restore-contract/issues).
 
-Draft 4 remains the [archived specification](https://doi.org/10.5281/zenodo.24847423). Cite the commit for later examples and measurements. [Apache-2.0](LICENSE).
+Cite the [draft 4 specification](https://doi.org/10.5281/zenodo.24847423) for the proposed rules and the [14 December dataset](https://doi.org/10.5281/zenodo.25184599) for the trials, example and verifier. [Apache-2.0](LICENSE).

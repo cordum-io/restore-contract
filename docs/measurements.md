@@ -1,7 +1,10 @@
 # After the publisher commits and the reply disappears
 
 **Implementation report · 13 December 2026 · Berlingot project**
-[Restore Contract draft 4](https://github.com/cordum-io/restore-contract/blob/v0.1.0-draft.4/docs/contract-v0.1.md) · [Trial files and SHA-256](../evidence/) · [Offline analysis](../verify.py)
+
+[Two-page summary (PDF)](berlingot-lost-reply-2026-12-14.pdf) · Comparison added 14 December 2026
+
+[Restore Contract draft 4](https://github.com/cordum-io/restore-contract/blob/v0.1.0-draft.4/docs/contract-v0.1.md) · [Trial files and SHA-256](../evidence/) · [Offline analysis](../verify.py) · [Cite the dataset](https://doi.org/10.5281/zenodo.25184599)
 
 In the first Linux trace, worker `a0` checkpointed job `archive-0001` with `project-report-v1` still pending. The publisher committed the report and charged four of six units. The harness withheld the reply and stopped the worker. A new worker, `a1`, retried the same operation. The publisher returned receipt `rcpt-6944aede9e134874a3f7afd0b20bf058`. Two units remained.
 
@@ -54,6 +57,18 @@ The Linux application campaign included 100 measured trials in each of nine scen
 | `consumed` | Previously used single-use authority stayed consumed | 43.142 / 48.018 |
 
 Within the `unknown` series, from re-enabling resolution to permission the interval was 5.115 / 6.162 ms. The longer time above starts at restore. For conflict and consumed-right cases the endpoint refers to authorized dependent work. A rejected mutation does not become authorized because that endpoint exists.
+
+## Where can a retry repeat work?
+
+The answer depends on what survived the interruption. Two related projects check different points in that sequence.
+
+| When the decision is made | What the system checks |
+| --- | --- |
+| Before saving memory | [AgentSessions](https://github.com/agent-primitives/sessions/pull/296) refuses a memory suspend or fork if the journal would let an unfinished turn run again and repeat a change already in memory. |
+| After a template creation reply goes missing | [OpenSandbox 1.3.1](https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1) looks up the original Kubernetes object and checks its template ID. If the result is unclear, it keeps the entry pending and watches for confirmation. [Lost-reply tests](https://github.com/opensandbox-group/OpenSandbox/pull/3306) |
+| When a replacement worker retries a publication | In our 100 Linux process restarts and 100 Firecracker restores, the publisher retained the operation ID, receipt and charge. An observer checked the database after each trial. Every trial ended with one report and one four-unit charge. |
+
+The upstream descriptions come from the projects’ own tests. In our separate Linux process tests, a narrower grant limited access to the receipt, and dependent work waited while the outcome was unknown. In Berlingot, we checked the receipt bytes after restarting a controller within one boot.
 
 ## Coverage of the five requirements
 
