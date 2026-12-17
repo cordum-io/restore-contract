@@ -1,0 +1,335 @@
+{
+  "experiment": "LINUX-FIRST/boot",
+  "date_utc": "2026-12-16",
+  "source": "49642a330370547e0996cd494a06260f539c1240",
+  "evidence_commit": "8d4363ce1bbc4b72193ff88a1a0c23a802e333b8",
+  "private_record_sha256": {
+    "receipt.json": "7563a58e150149bd8d61274fc9e73f712e248ce512a4a9ad850184b9b65c955b",
+    "judge.json": "4aa0fccb91e2acb7f33e09922018744f37fbd274dfe7a91b76ac7f10eb253ad2"
+  },
+  "guest": {
+    "architecture": "x86_64",
+    "emulator": "QEMU TCG",
+    "vcpus": 1,
+    "memory_mib": 1024,
+    "boots": 1
+  },
+  "binary": {
+    "package": "busybox-static",
+    "architecture": "amd64",
+    "version": "1:1.37.0-6+b9",
+    "filename": "pool/main/b/busybox/busybox-static_1.37.0-6+b9_amd64.deb",
+    "sha256": "598a3fd92bdafc34cd81196b2952ad36e910e47a4ecf162f8ce5e8e262598e53",
+    "member": {
+      "path": "./usr/bin/busybox",
+      "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "size": 2024544
+    }
+  },
+  "guest_observations": {
+    "outcome": "pass",
+    "ordered_events": [
+      "fixture_sha256",
+      "user-entry",
+      "process-created",
+      "process-created",
+      "process-created",
+      "process-created",
+      "process-created",
+      "process-created",
+      "process-created",
+      "linux-first-native-exiting",
+      "linux-first-sealed",
+      "linux-first-published",
+      "linux-first-done",
+      "user-work-done",
+      "linux-first-judged",
+      "exit_65"
+    ],
+    "first_mismatch": null,
+    "programs": {
+      "n": {
+        "exit_status": 7
+      },
+      "l1": {
+        "exit_status": 0,
+        "argv": [
+          "busybox",
+          "echo",
+          "berlingot"
+        ],
+        "entry_numbers": [
+          12,
+          12,
+          158,
+          218,
+          273,
+          334,
+          302,
+          267,
+          318,
+          228,
+          228,
+          12,
+          12,
+          12,
+          10,
+          157,
+          102,
+          262,
+          104,
+          106,
+          105,
+          1,
+          231
+        ],
+        "unsupported_counts": {
+          "102": 1,
+          "104": 1,
+          "105": 1,
+          "106": 1,
+          "157": 1,
+          "218": 1,
+          "228": 2,
+          "262": 1,
+          "267": 1,
+          "273": 1,
+          "302": 1,
+          "318": 1,
+          "334": 1
+        }
+      },
+      "l2": {
+        "exit_status": 1,
+        "argv": [
+          "busybox",
+          "false"
+        ],
+        "entry_numbers": [
+          12,
+          12,
+          158,
+          218,
+          273,
+          334,
+          302,
+          267,
+          318,
+          228,
+          228,
+          12,
+          12,
+          12,
+          10,
+          157,
+          102,
+          262,
+          104,
+          106,
+          105,
+          231
+        ],
+        "unsupported_counts": {
+          "102": 1,
+          "104": 1,
+          "105": 1,
+          "106": 1,
+          "157": 1,
+          "218": 1,
+          "228": 2,
+          "262": 1,
+          "267": 1,
+          "273": 1,
+          "302": 1,
+          "318": 1,
+          "334": 1
+        }
+      }
+    },
+    "published_receipt_hex": "06000000000000000100000000000000010000000000000001000000000000007730adfd7a2e6b32a597f2f380982f80b0f68977b9ee346d31a2af0e1054964c00000000000000000100000000000000000000000000002001000000000000000200000000000000e0f450bbf342d1e38c1105bc92b68798b638afafbc2b8db3aea680b14213cbc311000000000000000200000000000000000000000000000001000000000000000300000000000000"
+  },
+  "syscall_names": {
+    "1": "write",
+    "10": "mprotect",
+    "12": "brk",
+    "60": "exit",
+    "158": "arch_prctl",
+    "231": "exit_group",
+    "218": "set_tid_address",
+    "273": "set_robust_list",
+    "334": "rseq",
+    "302": "prlimit64",
+    "267": "readlinkat",
+    "318": "getrandom",
+    "262": "newfstatat",
+    "157": "prctl",
+    "102": "getuid",
+    "228": "clock_gettime",
+    "104": "getgid",
+    "106": "setgid",
+    "105": "setuid"
+  },
+  "handled_numbers": [
+    1,
+    10,
+    12,
+    60,
+    158,
+    231
+  ],
+  "linux_reference": {
+    "l1": {
+      "baseline": {
+        "stdout": "berlingot\n",
+        "stderr": "",
+        "exit_status": 0,
+        "syscall_order": [
+          "brk",
+          "brk",
+          "arch_prctl",
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "brk",
+          "brk",
+          "brk",
+          "mprotect",
+          "prctl",
+          "getuid",
+          "write",
+          "exit_group"
+        ],
+        "injected_enosys": [],
+        "trace_sha256": "1fcbfc29be25666bb180eafb949040ec6eb56180927e1a77047aec503a918925"
+      },
+      "combined": {
+        "stdout": "berlingot\n",
+        "stderr": "",
+        "exit_status": 0,
+        "syscall_order": [
+          "brk",
+          "brk",
+          "arch_prctl",
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "clock_gettime",
+          "clock_gettime",
+          "brk",
+          "brk",
+          "brk",
+          "mprotect",
+          "prctl",
+          "getuid",
+          "newfstatat",
+          "getgid",
+          "setgid",
+          "setuid",
+          "write",
+          "exit_group"
+        ],
+        "injected_enosys": [
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "clock_gettime",
+          "clock_gettime",
+          "prctl",
+          "getuid",
+          "newfstatat",
+          "getgid",
+          "setgid",
+          "setuid"
+        ],
+        "trace_sha256": "e52c22a5ced6e0097103540fab2c60993778878331990d95ed9b757babebe106"
+      }
+    },
+    "l2": {
+      "baseline": {
+        "stdout": "",
+        "stderr": "",
+        "exit_status": 1,
+        "syscall_order": [
+          "brk",
+          "brk",
+          "arch_prctl",
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "brk",
+          "brk",
+          "brk",
+          "mprotect",
+          "prctl",
+          "getuid",
+          "exit_group"
+        ],
+        "injected_enosys": [],
+        "trace_sha256": "84bc21e29fecf6fe9c0cc09e2af7d204b97dd4ba88d80f85d3232c7d9a5c58b3"
+      },
+      "combined": {
+        "stdout": "",
+        "stderr": "",
+        "exit_status": 1,
+        "syscall_order": [
+          "brk",
+          "brk",
+          "arch_prctl",
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "clock_gettime",
+          "clock_gettime",
+          "brk",
+          "brk",
+          "brk",
+          "mprotect",
+          "prctl",
+          "getuid",
+          "newfstatat",
+          "getgid",
+          "setgid",
+          "setuid",
+          "exit_group"
+        ],
+        "injected_enosys": [
+          "set_tid_address",
+          "set_robust_list",
+          "rseq",
+          "prlimit64",
+          "readlinkat",
+          "getrandom",
+          "clock_gettime",
+          "clock_gettime",
+          "prctl",
+          "getuid",
+          "newfstatat",
+          "getgid",
+          "setgid",
+          "setuid"
+        ],
+        "trace_sha256": "c1df279435b41f53bbbc7fc7b1997a6096740c49b35fb61246bbf5a7fa1f39ce"
+      }
+    }
+  },
+  "expected_native_output": "native\n",
+  "published_streams": [
+    "l1.stdout",
+    "n.stdout"
+  ]
+}
