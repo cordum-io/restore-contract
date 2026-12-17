@@ -42,6 +42,18 @@ python -B -m unittest
 
 The [checker](verify.py) reads all 1,312 recorded rows including warm-ups and pilots, verifies the [digests](evidence/SHA256SUMS) and recomputes the timing tables. The [tests](test_verify.py) introduce errors to check that the reader detects them. These are offline checks. The [public OS image](https://berlingot.io/releases/#system-image) is still pending.
 
+## How a Linux program’s output gets a receipt
+
+On December 16, an unchanged static Debian BusyBox ran alongside a native program in one Berlingot development boot. Both BusyBox invocations encountered 14 unsupported calls. One printed `berlingot` and exited 0. The other, `false`, produced no output and exited 1. A native controller published the two nonempty streams from the job. The receipt covers 17 bytes.
+
+[Inspect the experiment](evidence/busybox/README.md) or run the following from a current checkout with Python 3.10 or later.
+
+```sh
+python evidence/busybox/check.py
+```
+
+The [reader](evidence/busybox/check.py) compares the guest syscall order with the Linux control and checks the manifest against the [recorded receipt](evidence/busybox/record.json). On x86-64 Linux you can also repeat the control with the pinned Debian executable and `strace`. This experiment checks publication. It includes no restart and is separate from the December 14 recovery dataset.
+
 ## Implement the five requirements
 
 ![The job service connects successive attempts. The resource owner keeps current permissions, the shared budget and operation outcomes outside the worker checkpoint.](images/restore-boundary.png)

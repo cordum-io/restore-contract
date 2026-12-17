@@ -21,9 +21,15 @@ The kernel isolates processes and mediates access to their endpoints. The job se
 | [Operator session](https://berlingot.io/operator/) | A detached job continued and the operator could inspect the outcome. | Recorded serial session in QEMU. |
 | [Archive jobs](https://berlingot.io/performance/) | The December 13 run completed a single archive in 1.950 ms versus 3.710 ms for a Linux process sandbox at the median. | One virtual CPU. In the four-vCPU batch test Linux delivered about 722 jobs/s and Berlingot about 323. |
 
-## What the code targets next
+## Can an unchanged Linux program publish a result?
 
-The December 13 source review (`cf1a67fa817535557ec9e98da867b4e2df355045`) found an initial x86-64 Linux execution path and an observer. The first target is an unchanged static Debian BusyBox. The test asks `busybox echo berlingot` to print a line and `busybox false` to exit with status 1. A native controller must publish captured output for a receipt. A Linux `write` by itself provides no such record. The reviewed tree contains synthetic observer tests and no recorded guest result for this target.
+On December 16, the [first recorded BusyBox experiment](../evidence/busybox/README.md) ran on development build `49642a330` in QEMU TCG with one virtual CPU and 1 GiB. The job ran Debian’s static x86-64 BusyBox twice alongside a native worker. The observer checked the exit statuses of all three programs. The one that produced no bytes, `busybox false`, exited 1 as expected.
+
+A Linux `write` went to a captured stream. The native controller sealed the output and requested publication. The resource service issued one receipt for the two nonempty files. That boundary matters for recovery. An ordinary Linux program doesn’t have to speak the receipt protocol to produce output, and the supervisor still needs to arrange publication through a participating service.
+
+The [record](../evidence/busybox/record.json) and [Python checker](../evidence/busybox/check.py) let a reader reconstruct the manifest and compare it with that receipt. The optional Linux control tests the two commands with selected system calls returning `ENOSYS`. This is one guest run on a development branch. Shell pipelines, dynamic binaries and recovery of a failed Linux worker remain outside this test.
+
+## What remains open
 
 Branching is experimental. The two-way budget race in the report used a Linux application checkpoint. The native tests do not establish recovery through a machine reset, loss of the resource owner's state or an uncooperative external API. There is no public boot image in this repository. The [local example](../lost_reply.py) and [record checker](../verify.py) run without access to the private OS source.
 
